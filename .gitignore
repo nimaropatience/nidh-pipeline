@@ -1,0 +1,35 @@
+# Secrets and local config — never commit (Annex B)
+.env
+*.pem
+*.key
+*.crt
+infra/certs/*
+!infra/certs/.gitkeep
+
+# Generated data and volumes
+data/
+volumes/
+*.parquet
+*.db
+*.sqlite
+
+# Large raw logs (commit summaries; keep full logs for submission separately if too large)
+experiments/logs/*
+!experiments/logs/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# draw.io backups
+*.bkp
+*.dtmp
