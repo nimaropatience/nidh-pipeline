@@ -53,7 +53,11 @@ Command: `powershell -ExecutionPolicy Bypass -File .\scripts\fault.ps1 -F 3`. Me
 
 ### F5 network partition
 
-Status: not measured in the saved files. Planned commands are `docker compose run --rm generator --profile e1 --duration 780` and `powershell -ExecutionPolicy Bypass -File .\scripts\fault.ps1 -F 5`. Detection time, node status table, ingestion effect, and reconcile result must be filled from an actual run.
+Command: `powershell -ExecutionPolicy Bypass -File .\scriptsault.ps1 -F 5` during `docker compose run --rm generator --profile e1 --duration 780`. Files: `f5_summary.txt`, `f5_faults.log`, `f5_reconcile.txt`.
+
+Measured partition duration was 2 minutes 3 seconds (crdb-3 disconnected 07:56:06, reconnected 07:58:09, local time). Ingestion acknowledged 49,491 records with 0 failed at 61.1 records/s. Write p50 was 18 ms, p95 69 ms and p99 570 ms, with 23 retries. The two nodes that kept a majority continued to accept writes, as expected for a Raft group that needs 2 of 3. Detection time was not recorded in the saved files, so it is not reported here.
+
+Reconcile result: Measured 0 lost, 0 duplicate record_ids and 0 logical duplicates, but the overall result was **FAIL** because of 25,257 phantom records (stored but never sent). Three reconcile runs (05:09:23, 05:09:44 and 05:10:18 UTC) gave identical numbers. The database held 74,275 records, while this run sent 49,491 (473 of them rejected on purpose). The first phantom ids I checked appear in the archived sent log of the earlier 2 December demo run (`results/archive_20261206_075012/sent.log`), so the database still contained records from before this run. The reset before the run did not empty the tables, and the reason is not proven. The phantoms are leftover data and not a fault effect. This run therefore does not count as a clean F5 pass. F5 must be rerun after `reset.ps1` shows `records_now = 0`.
 
 ## E5 rolling restart
 
