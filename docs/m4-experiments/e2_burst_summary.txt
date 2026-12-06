@@ -1,0 +1,8 @@
+run finished 2026-12-01T03:36:16.552308+00:00
+profile burst  k 10  elapsed 1830 s
+records sent 110025  acked (unique) 110025  failed 0
+throughput (acked records / elapsed) 60.1 records/s
+deliberately invalid 1056  skewed clocks 5486
+retries 17  batches re-sent (E6) 0
+sensor readings 9760
+request latency ms  p50 28  p95 88  p99 346  mean 46

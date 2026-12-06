@@ -1,0 +1,263 @@
+# NIDH prototype (Milestone 3)
+# Start everything with:  make up   (or: docker compose up -d)
+# Step 1 = infrastructure only. The Python services are added in Step 2 onwards.
+
+x-redpanda: &redpanda
+  image: docker.redpanda.com/redpandadata/redpanda:v26.2.6
+  mem_limit: 1500m
+  healthcheck:
+    test: ["CMD-SHELL", "rpk cluster health | grep -E 'Healthy:.+true' || exit 1"]
+    interval: 10s
+    timeout: 5s
+    retries: 30
+  restart: unless-stopped
+
+x-cockroach: &cockroach
+  image: cockroachdb/cockroach:v26.2.12
+  mem_limit: 2g
+  healthcheck:
+    test: ["CMD", "curl", "-sf", "http://localhost:8080/health?ready=1"]
+    interval: 10s
+    timeout: 5s
+    retries: 30
+  restart: unless-stopped
+
+services:
+  # ---------- Event log: 3 Redpanda brokers ----------
+  redpanda-1:
+    <<: *redpanda
+    container_name: redpanda-1
+    command: >
+      redpanda start --smp 1 --memory 1G --reserve-memory 0M --overprovisioned
+      --kafka-addr internal://0.0.0.0:9092 --advertise-kafka-addr internal://redpanda-1:9092
+      --rpc-addr 0.0.0.0:33145 --advertise-rpc-addr redpanda-1:33145
+      --seeds redpanda-1:33145,redpanda-2:33145,redpanda-3:33145
+    volumes: [rp1:/var/lib/redpanda/data]
+  redpanda-2:
+    <<: *redpanda
+    container_name: redpanda-2
+    command: >
+      redpanda start --smp 1 --memory 1G --reserve-memory 0M --overprovisioned
+      --kafka-addr internal://0.0.0.0:9092 --advertise-kafka-addr internal://redpanda-2:9092
+      --rpc-addr 0.0.0.0:33145 --advertise-rpc-addr redpanda-2:33145
+      --seeds redpanda-1:33145,redpanda-2:33145,redpanda-3:33145
+    volumes: [rp2:/var/lib/redpanda/data]
+  redpanda-3:
+    <<: *redpanda
+    container_name: redpanda-3
+    command: >
+      redpanda start --smp 1 --memory 1G --reserve-memory 0M --overprovisioned
+      --kafka-addr internal://0.0.0.0:9092 --advertise-kafka-addr internal://redpanda-3:9092
+      --rpc-addr 0.0.0.0:33145 --advertise-rpc-addr redpanda-3:33145
+      --seeds redpanda-1:33145,redpanda-2:33145,redpanda-3:33145
+    volumes: [rp3:/var/lib/redpanda/data]
+
+  # one-off job: creates the topics (RF 3, min.insync.replicas = 2), then exits
+  topics-init:
+    image: docker.redpanda.com/redpandadata/redpanda:v26.2.6
+    container_name: topics-init
+    depends_on:
+      redpanda-1: {condition: service_healthy}
+      redpanda-2: {condition: service_healthy}
+      redpanda-3: {condition: service_healthy}
+    entrypoint: ["/bin/bash", "/scripts/create-topics.sh"]
+    volumes: [./infra/redpanda/create-topics.sh:/scripts/create-topics.sh:ro]
+    restart: "no"
+
+  # ---------- Database: 3 CockroachDB nodes, one per "zone" ----------
+  crdb-1:
+    <<: *cockroach
+    container_name: crdb-1
+    command: start --insecure --join=crdb-1,crdb-2,crdb-3 --advertise-addr=crdb-1 --locality=zone=a --cache=384MiB --max-sql-memory=384MiB
+    ports: ["8081:8080"]          # CockroachDB admin UI on http://localhost:8081
+    volumes: [db1:/cockroach/cockroach-data]
+  crdb-2:
+    <<: *cockroach
+    container_name: crdb-2
+    command: start --insecure --join=crdb-1,crdb-2,crdb-3 --advertise-addr=crdb-2 --locality=zone=b --cache=384MiB --max-sql-memory=384MiB
+    volumes: [db2:/cockroach/cockroach-data]
+  crdb-3:
+    <<: *cockroach
+    container_name: crdb-3
+    command: start --insecure --join=crdb-1,crdb-2,crdb-3 --advertise-addr=crdb-3 --locality=zone=c --cache=384MiB --max-sql-memory=384MiB
+    volumes: [db3:/cockroach/cockroach-data]
+
+  # one-off job: initialises the cluster and loads the schema, then exits
+  db-init:
+    image: cockroachdb/cockroach:v26.2.12
+    container_name: db-init
+    depends_on: [crdb-1, crdb-2, crdb-3]
+    entrypoint: ["/bin/bash", "/scripts/init.sh"]
+    volumes:
+      - ./infra/cockroach/init.sh:/scripts/init.sh:ro
+      - ./infra/cockroach/schema.sql:/scripts/schema.sql:ro
+    restart: "no"
+
+  # ---------- API: ingestion (Step 2) + read path and dashboard (Step 5), 2 copies ----------
+  api-1:
+    build: .
+    container_name: api-1
+    command: uvicorn api.main:app --host 0.0.0.0 --port 8000
+    ports: ["8001:8000"]          # http://localhost:8001
+    mem_limit: 256m
+    environment: &api_env
+      BROKERS: redpanda-1:9092,redpanda-2:9092,redpanda-3:9092
+      DEVICE_TOKEN: mock-device-token      # MOCK credential only (Annex B)
+      RATE_LIMIT_PER_FACILITY: "1"
+      RATE_LIMIT_BURST: "3"
+      DB_URL: postgresql://nidh_app@crdb-1:26257,crdb-2:26257,crdb-3:26257/nidh?sslmode=disable
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      topics-init: {condition: service_completed_successfully}
+      db-init: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+    restart: unless-stopped
+  api-2:
+    build: .
+    container_name: api-2
+    command: uvicorn api.main:app --host 0.0.0.0 --port 8000
+    ports: ["8002:8000"]          # http://localhost:8002
+    mem_limit: 256m
+    environment: *api_env
+    depends_on:
+      topics-init: {condition: service_completed_successfully}
+      db-init: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+    restart: unless-stopped
+
+  # ---------- Read API (optimisation from E3: reads in their own containers, as in my M1 design) ----------
+  # Same app as the ingestion API, but only dashboards and analysts call these, so heavy reads
+  # cannot slow down tablet syncs on api-1 and api-2.
+  read-1:
+    build: .
+    container_name: read-1
+    command: uvicorn api.main:app --host 0.0.0.0 --port 8000
+    ports: ["8003:8000"]          # http://localhost:8003
+    mem_limit: 256m
+    environment: *api_env
+    depends_on:
+      db-init: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+    restart: unless-stopped
+  read-2:
+    build: .
+    container_name: read-2
+    command: uvicorn api.main:app --host 0.0.0.0 --port 8000
+    ports: ["8004:8000"]          # http://localhost:8004
+    mem_limit: 256m
+    environment: *api_env
+    depends_on:
+      db-init: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+    restart: unless-stopped
+
+  # ---------- Vaccination processor (Step 3) ----------
+  processor:
+    build: .
+    container_name: processor
+    command: python -m processor.main
+    mem_limit: 384m
+    cap_add: [NET_ADMIN]                     # lets fault F4 add network delay with tc (test only)
+    environment:
+      BROKERS: redpanda-1:9092,redpanda-2:9092,redpanda-3:9092
+      DB_URL: postgresql://nidh_app@crdb-1:26257,crdb-2:26257,crdb-3:26257/nidh?sslmode=disable
+      SMS_LOG: /results/sms_mock.log
+    volumes: ["./results:/results"]          # mock SMS log ends up in the results/ folder
+    depends_on:
+      topics-init: {condition: service_completed_successfully}
+      db-init: {condition: service_completed_successfully}
+    restart: unless-stopped
+
+  # ---------- Sensor consumer: separate lane for fridge readings (Step 4) ----------
+  sensor-consumer:
+    build: .
+    container_name: sensor-consumer
+    command: python -m sensor_consumer.main
+    mem_limit: 256m
+    environment:
+      BROKERS: redpanda-1:9092,redpanda-2:9092,redpanda-3:9092
+      DB_URL: postgresql://nidh_app@crdb-1:26257,crdb-2:26257,crdb-3:26257/nidh?sslmode=disable
+      SMS_LOG: /results/sms_mock.log
+    volumes: ["./results:/results"]
+    depends_on:
+      topics-init: {condition: service_completed_successfully}
+      db-init: {condition: service_completed_successfully}
+    restart: unless-stopped
+
+  # ---------- Cache ----------
+  redis:
+    image: redis:8-alpine
+    container_name: redis
+    command: redis-server --maxmemory 200mb --maxmemory-policy allkeys-lru --save ""
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  # ---------- Dashboard (Django + HTML) ----------
+  # Django only shows data. It asks the read API for it, so the role checks
+  # and the audit log still apply. It has no database of its own.
+  dashboard:
+    build: .
+    container_name: dashboard
+    command: python dashboard/manage.py runserver 0.0.0.0:8000 --noreload
+    ports: ["8090:8000"]          # dashboard on http://localhost:8090
+    mem_limit: 192m
+    environment:
+      API_URLS: http://read-1:8000,http://read-2:8000
+      PROMETHEUS_URL: http://prometheus:9090
+      RESULTS_DIR: /results
+      DJANGO_SECRET_KEY: mock-dashboard-secret-not-real
+    volumes: [./results:/results:ro]
+    depends_on: [read-1, read-2]
+    restart: unless-stopped
+
+  # ---------- Load generator (not started by "up", run it on purpose) ----------
+  #   docker compose run --rm generator --profile e1
+  generator:
+    build: .
+    container_name: generator
+    entrypoint: ["python", "-m", "generator.main"]
+    profiles: ["tools"]
+    mem_limit: 256m
+    environment:
+      API_URLS: http://api-1:8000,http://api-2:8000
+      BROKERS: redpanda-1:9092,redpanda-2:9092,redpanda-3:9092
+      DEVICE_TOKEN: mock-device-token
+      READ_URLS: http://read-1:8000,http://read-2:8000
+      RESULTS_DIR: /results
+      ROOT_DB_URL: postgresql://root@crdb-1:26257,crdb-2:26257,crdb-3:26257/nidh?sslmode=disable   # reconcile only, insecure test cluster
+    volumes: ["./results:/results"]          # sent.log, ack.log, latency.log, summaries
+    depends_on: [api-1, api-2]
+
+  # ---------- Monitoring ----------
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    command: --config.file=/etc/prometheus/prometheus.yml --storage.tsdb.retention.time=7d
+    ports: ["9090:9090"]
+    mem_limit: 512m
+    volumes: [./infra/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro]
+    restart: unless-stopped
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    ports: ["3000:3000"]          # Grafana on http://localhost:3000 (admin / admin, mock only)
+    mem_limit: 512m
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+    volumes: [./infra/grafana/provisioning:/etc/grafana/provisioning:ro]
+    depends_on: [prometheus]
+    restart: unless-stopped
+
+volumes:
+  rp1: {}
+  rp2: {}
+  rp3: {}
+  db1: {}
+  db2: {}
+  db3: {}

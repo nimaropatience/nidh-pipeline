@@ -1,0 +1,2 @@
+Before E2: no GC jobs left; idle CPU crdb-1 41%, crdb-2 50%, crdb-3 37% with no load (background compaction after many resets); gc.ttlseconds set to 600 for testing
+Processor drain rate after step stress: lag 8805 -> 2005 in 60 s = about 113 records/s (Measured). Ingestion accepted up to 244 records/s with 0 failed.

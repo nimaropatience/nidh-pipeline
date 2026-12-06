@@ -1,0 +1,7 @@
+E2 SUMMARY (k = 10)
+Burst: ramp 5 min, plateau 82 rec/s for 15 min, decay 10 min. 110025 sent and acked, 0 failed; p50 28, p95 88, p99 346 ms; reconcile PASS (108969 stored + 1056 rejected on purpose)
+  Note: generator backlog grew during the decay (t 1230 to 1560 s) while load was falling, so background work on the laptop, not the burst
+Step: 163 rec/s (2x plateau) for 5 min, then 244 rec/s (3x) for 5 min. Two runs: 127140 and 119805 sent and acked, 0 failed; p99 381 and 659 ms
+  Ingestion (API + brokers) did not saturate at 244 rec/s
+  Saturation point: the processor, about 113 to 120 rec/s (Measured: lag 8805 -> 2005 in 60 s; F1 drain about 120 rec/s)
+  Behaviour above it: records queue in Redpanda (consumer lag grows), no refusals, no loss; reconcile PASS (118554 stored + 1251 rejected)

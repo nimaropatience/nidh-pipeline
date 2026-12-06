@@ -1,0 +1,5 @@
+2026-12-01T09:19:00.3029783+03:00 E5 restart api-1 (graceful stop, 10 s to finish open requests)
+2026-12-01T09:19:10.5190903+03:00 E5 api-1 healthy again
+2026-12-01T09:19:40.5376347+03:00 E5 restart api-2 (graceful stop, 10 s to finish open requests)
+2026-12-01T09:19:54.1353711+03:00 E5 api-2 healthy again
+2026-12-01T09:20:24.1424217+03:00 E5 rolling restart of api finished; keep the load running, then run reconcile.ps1

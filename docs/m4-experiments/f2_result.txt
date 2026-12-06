@@ -1,0 +1,7 @@
+Before F2: idle CPU crdb-1 22.8%, crdb-2 22.9%, crdb-3 23.7% (background clean-up after resets), grafana tab closed
+F2 kill redpanda-2 (broker), k = 10, E1 load 61 rec/s
+Fault 14:40:56 to 14:43:03 (2 min 7 s), about t = 282 s into the load
+Detection: within 15 s rpk cluster health shows Nodes down [1], 9 partitions under-replicated, 0 leaderless (new leaders already elected)
+Ingestion: 49491 sent, 49491 acked, 0 failed, 0 retries, 61.1 rec/s; p50 27 ms, p95 84 ms, p99 365 ms; generator backlog stayed flat
+Reconcile: stored 49022 + rejected 469; lost 0, phantom 0, duplicates 0, PASS
+Why: acks=all with min.insync.replicas=2, so 2 of 3 replicas were enough to keep confirming writes

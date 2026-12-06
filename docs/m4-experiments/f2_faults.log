@@ -1,0 +1,3 @@
+2026-11-29T14:40:56.6007977+03:00 F2 START kill redpanda-2 (broker)
+2026-11-29T14:43:03.3541938+03:00 F2 END start redpanda-2 again
+2026-11-29T14:43:05.2009219+03:00 F2 fault over: keep the load running and watch recovery for 5 minutes, then run reconcile.ps1

@@ -1,0 +1,43 @@
+reconcile at 2026-12-06T05:09:44.055048+00:00
+drained (lag 0)                     yes
+sent ids (sent.log)                 49491
+acknowledged ids (ack.log)          49491
+stored in vaccination_record        74275
+acked but rejected on purpose       473
+stored but never acked (allowed)    25257
+
+LOST       (acked, not in DB)       0
+PHANTOM    (in DB, never sent)      25257
+DUPLICATES (same record_id)         0
+DUPLICATES (same child+vaccine+dose) 0
+CONFLICT PAIRS (E6)                 0  resolved by policy 0, broken 0
+
+RESULT: FAIL
+
+queries used:
+  SELECT record_id::TEXT FROM vaccination_record
+  SELECT record_id::TEXT FROM reject_store WHERE record_id IS NOT NULL
+  SELECT count(*) - count(DISTINCT record_id) FROM vaccination_record
+  SELECT count(*) FROM (SELECT child_id, vaccine_code, dose_no FROM vaccination_record GROUP BY 1, 2, 3 HAVING count(*) > 1) AS d
+
+first phantom ids:
+  0000e41e-e6b1-468e-9c2a-3e9c4a1bf265
+  0003f758-91c3-494f-978b-e597e577561c
+  0004ea38-f287-4ebf-884d-d31fad0636fb
+  0005b5c0-c8cd-4cab-b4cb-84f9a918c6bf
+  0005d711-4168-44a4-8b3c-1e51de53f764
+  000cc4f9-c90b-43f2-bfd5-3435dc97f479
+  000e02fd-82ff-482b-ad57-60c45e00d87b
+  000e437f-2027-4f3f-908a-7b4770ee8412
+  0010221d-c34b-4d54-8cbc-b86422854f24
+  00104680-cb62-4ea8-849d-2809939548f1
+  0010d5ff-4813-4835-855b-38478ac336c3
+  001185d9-82ae-4cc8-b708-451b90dc4b99
+  0011bdc7-3e36-4b19-a400-b69300c25f21
+  00123c74-313c-4119-99e3-51786778843c
+  0014a5af-9bf3-486a-a03e-65829133d0b9
+  0014aece-52e9-4342-af23-099df01b5f1d
+  0016c4d7-82f0-4f63-8acf-5051a3e31801
+  001925bc-342c-499b-920f-dd83ec444034
+  001983b3-e914-4e2e-93e9-73aa9bfa10c5
+  001a16fe-f5c8-423d-a998-f715bd6d8e9e

@@ -1,0 +1,18 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: redpanda
+    metrics_path: /public_metrics
+    static_configs:
+      - targets: ["redpanda-1:9644", "redpanda-2:9644", "redpanda-3:9644"]
+
+  - job_name: cockroachdb
+    metrics_path: /_status/vars
+    static_configs:
+      - targets: ["crdb-1:8080", "crdb-2:8080", "crdb-3:8080"]
+
+  # Python services (added in Step 2 onwards). Targets that are not running yet just show as "down".
+  - job_name: nidh-services
+    static_configs:
+      - targets: ["api-1:8000", "api-2:8000", "read-1:8000", "read-2:8000", "processor:9100", "sensor-consumer:9100"]

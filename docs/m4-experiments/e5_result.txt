@@ -1,0 +1,6 @@
+E5 planned downtime: rolling restart of the ingestion API under E1 load (61 rec/s), k = 10
+api-1 restart 09:19:00, healthy 09:19:10 (10 s); api-2 restart 09:19:40, healthy 09:19:54 (14 s); only one API down at a time
+Requests: 148 retries during the restart window, all sent again to the other API; 36660 sent, 36660 acked, 0 failed
+Latency p50 21 ms, p95 72 ms, p99 483 ms
+Reconcile: 36300 stored + 360 rejected on purpose; lost 0, phantom 0, duplicates 0, PASS
+Note: about 370 more retries happened after the load ended (run finished 09:50); being checked (likely laptop sleep)

@@ -1,0 +1,3 @@
+2026-12-06T07:56:06.0537340+03:00 F5 START disconnect crdb-3 from network nidh-pipeline_default (partition)
+2026-12-06T07:58:09.1238527+03:00 F5 END reconnect crdb-3
+2026-12-06T07:58:11.1022734+03:00 F5 fault over: keep the load running and watch recovery for 5 minutes, then run reconcile.ps1

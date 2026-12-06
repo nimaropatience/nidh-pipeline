@@ -1,0 +1,5 @@
+read load finished 2026-12-01T12:32:58.862208+00:00
+users 200  elapsed 600 s
+summary   ok 19699  errors 1832  p50 105 ms  p95 1434 ms  p99 5715 ms  mean 376 ms
+district  ok 4078  errors 5269  p50 186 ms  p95 1542 ms  p99 4250 ms  mean 429 ms
+total ok 23777  errors 7101  error rate 23.00%  throughput 39.6 requests/s

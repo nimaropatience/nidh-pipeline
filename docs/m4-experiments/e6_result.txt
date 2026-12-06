@@ -1,0 +1,5 @@
+E6 duplicates and conflicts, k = 10, E1 load with --resend-pct 3 --replay500 3 --conflicts 100
+118 batches re-sent once (about 2.6%); one 500-record batch replayed 3 times; 100 children with two records for the same dose sent at the same moment from two tablets
+Reconcile: 28195 sent and acked; 27819 stored + 376 rejected (276 invalid on purpose + 100 duplicate_dose); lost 0, phantom 0, duplicates 0 (record_id and child+vaccine+dose)
+Conflict policy: first committed record for a child + vaccine + dose wins, the other goes to reject_store as duplicate_dose. 100 of 100 pairs resolved by policy, 0 broken. PASS
+Notes: the laptop went to sleep at about t=420 s, so the load part was shorter (28195 instead of about 37000 records) and p99 was 1362 ms. reject_store has 281 invalid rows for 276 invalid records because re-sent batches made the processor reject 5 of them twice (same record_id); improvement: skip a reject row whose record_id already exists

@@ -1,0 +1,316 @@
+﻿2026-12-01T12:04:35.431414475Z batch: stored=198 dup=0 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:04:42.663507364Z batch: stored=197 dup=0 dup_dose=0 rejected=3 dlq=0
+2026-12-01T12:04:47.585501076Z batch: stored=197 dup=0 dup_dose=0 rejected=3 dlq=0
+2026-12-01T12:05:02.851327630Z batch: stored=197 dup=0 dup_dose=0 rejected=3 dlq=0
+2026-12-01T12:05:16.175477814Z batch: stored=198 dup=0 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:05:30.812476325Z batch: stored=197 dup=0 dup_dose=0 rejected=3 dlq=0
+2026-12-01T12:06:08.932843061Z batch: stored=200 dup=0 dup_dose=0 rejected=0 dlq=0
+2026-12-01T12:07:40.956914274Z database error (attempt 1), retrying the same batch: restart transaction: TransactionRetryWithProtoRefreshError: TransactionRetryError: retry txn (RETRY_SERIALIZABLE): "sql txn" meta={id=4fe2fa83 key=/Table/106/70/"\x99M`\xb9\xa2\xf0A8\x82\x10\x9a\x98?\xb7$\x8c"/0 iso=Serializable pri=0.00529550 epo=0 ts=1796126827.273603867,1 min=1796126771.003877203,0 seq=760} lock=true stat=PENDING rts=1796126771.003877203,0 gul=1796126771.503877203,0 obs={n1@1796126771.003877203,0 n2@1796126771.024021056,0 n3@1796126771.043139982,0}
+2026-12-01T12:07:40.969835729Z HINT:  See: https://www.cockroachlabs.com/docs/v26.2/transaction-retry-error-reference.html#retry_serializable
+2026-12-01T12:08:45.652200437Z batch: stored=198 dup=0 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:09:14.736884259Z batch: stored=200 dup=0 dup_dose=0 rejected=0 dlq=0
+2026-12-01T12:09:48.874731488Z batch: stored=199 dup=0 dup_dose=0 rejected=1 dlq=0
+2026-12-01T12:10:14.240298267Z batch: stored=200 dup=0 dup_dose=0 rejected=0 dlq=0
+2026-12-01T12:10:31.665722514Z batch: stored=196 dup=0 dup_dose=0 rejected=4 dlq=0
+2026-12-01T12:10:47.285381916Z batch: stored=198 dup=0 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:11:06.546560524Z batch: stored=198 dup=0 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:11:31.337492035Z batch: stored=199 dup=0 dup_dose=0 rejected=1 dlq=0
+2026-12-01T12:12:21.017451495Z batch: stored=197 dup=0 dup_dose=0 rejected=3 dlq=0
+2026-12-01T12:12:58.238964741Z batch: stored=199 dup=0 dup_dose=0 rejected=1 dlq=0
+2026-12-01T12:13:30.962563664Z batch: stored=198 dup=0 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:13:58.651891869Z batch: stored=199 dup=0 dup_dose=0 rejected=1 dlq=0
+2026-12-01T12:14:19.209514603Z batch: stored=197 dup=0 dup_dose=0 rejected=3 dlq=0
+2026-12-01T12:14:37.261371997Z batch: stored=200 dup=0 dup_dose=0 rejected=0 dlq=0
+2026-12-01T12:14:52.889184479Z batch: stored=198 dup=0 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:15:13.311232589Z batch: stored=197 dup=0 dup_dose=0 rejected=3 dlq=0
+2026-12-01T12:15:37.412011021Z batch: stored=200 dup=0 dup_dose=0 rejected=0 dlq=0
+2026-12-01T12:15:53.100957701Z batch: stored=197 dup=0 dup_dose=0 rejected=3 dlq=0
+2026-12-01T12:16:11.119290415Z batch: stored=200 dup=0 dup_dose=0 rejected=0 dlq=0
+2026-12-01T12:16:35.081350257Z batch: stored=194 dup=0 dup_dose=0 rejected=6 dlq=0
+2026-12-01T12:16:51.758967141Z batch: stored=197 dup=0 dup_dose=0 rejected=3 dlq=0
+2026-12-01T12:17:03.132333259Z batch: stored=196 dup=0 dup_dose=0 rejected=4 dlq=0
+2026-12-01T12:17:21.924787739Z batch: stored=198 dup=0 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:17:38.632648529Z batch: stored=197 dup=0 dup_dose=0 rejected=3 dlq=0
+2026-12-01T12:17:54.826442989Z batch: stored=199 dup=0 dup_dose=0 rejected=1 dlq=0
+2026-12-01T12:18:18.026225116Z batch: stored=197 dup=0 dup_dose=0 rejected=3 dlq=0
+2026-12-01T12:18:44.948074808Z batch: stored=199 dup=0 dup_dose=0 rejected=1 dlq=0
+2026-12-01T12:19:29.418466566Z batch: stored=199 dup=0 dup_dose=0 rejected=1 dlq=0
+2026-12-01T12:19:49.210216742Z batch: stored=199 dup=0 dup_dose=0 rejected=1 dlq=0
+2026-12-01T12:20:09.885842292Z batch: stored=199 dup=0 dup_dose=0 rejected=1 dlq=0
+2026-12-01T12:20:29.166743809Z batch: stored=199 dup=0 dup_dose=0 rejected=1 dlq=0
+2026-12-01T12:20:40.460416178Z batch: stored=200 dup=0 dup_dose=0 rejected=0 dlq=0
+2026-12-01T12:20:53.356030969Z batch: stored=197 dup=0 dup_dose=0 rejected=3 dlq=0
+2026-12-01T12:21:10.038164996Z batch: stored=199 dup=0 dup_dose=0 rejected=1 dlq=0
+2026-12-01T12:21:39.434013722Z batch: stored=198 dup=0 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:22:26.435456728Z batch: stored=197 dup=0 dup_dose=0 rejected=3 dlq=0
+2026-12-01T12:22:33.193195339Z database error (attempt 1), retrying the same batch: restart transaction: TransactionRetryWithProtoRefreshError: TransactionAbortedError(ABORT_REASON_CLIENT_REJECT): "sql txn" meta={id=28c8f1a8 key=/Table/106/70/"``#\xaa\xa9\xafDz\xa2\xee\x99\xee\r,vI"/0 iso=Serializable pri=0.05046800 epo=0 ts=1796127747.796706228,0 min=1796127747.796706228,0 seq=72} lock=true stat=PENDING rts=1796127747.796706228,0 gul=1796127748.296706228,0 obs={n1@1796127747.796706228,0 n2@1796127751.700247436,0 n3@1796127751.287872865,0}
+2026-12-01T12:22:33.193276464Z HINT:  See: https://www.cockroachlabs.com/docs/v26.2/transaction-retry-error-reference.html#abort_reason_client_reject
+2026-12-01T12:22:53.922106690Z batch: stored=200 dup=0 dup_dose=0 rejected=0 dlq=0
+2026-12-01T12:22:56.098532365Z database error (attempt 1), retrying the same batch: No license installed. The maximum number of concurrently open transactions has been reached.
+2026-12-01T12:22:56.098611528Z HINT:  Obtain and install a valid license to continue.
+2026-12-01T12:22:58.160155890Z database error (attempt 2), retrying the same batch: No license installed. The maximum number of concurrently open transactions has been reached.
+2026-12-01T12:22:58.160228047Z HINT:  Obtain and install a valid license to continue.
+2026-12-01T12:23:00.165041877Z database error (attempt 3), retrying the same batch: No license installed. The maximum number of concurrently open transactions has been reached.
+2026-12-01T12:23:00.165105564Z HINT:  Obtain and install a valid license to continue.
+2026-12-01T12:23:02.179742490Z database error (attempt 4), retrying the same batch: No license installed. The maximum number of concurrently open transactions has been reached.
+2026-12-01T12:23:02.179803292Z HINT:  Obtain and install a valid license to continue.
+2026-12-01T12:23:04.201155280Z database error (attempt 5), retrying the same batch: No license installed. The maximum number of concurrently open transactions has been reached.
+2026-12-01T12:23:04.201232157Z HINT:  Obtain and install a valid license to continue.
+2026-12-01T12:23:06.465516109Z database error (attempt 6), retrying the same batch: No license installed. The maximum number of concurrently open transactions has been reached.
+2026-12-01T12:23:06.465641535Z HINT:  Obtain and install a valid license to continue.
+2026-12-01T12:23:08.488149794Z database error (attempt 7), retrying the same batch: No license installed. The maximum number of concurrently open transactions has been reached.
+2026-12-01T12:23:08.488230080Z HINT:  Obtain and install a valid license to continue.
+2026-12-01T12:23:10.510008693Z database error (attempt 8), retrying the same batch: No license installed. The maximum number of concurrently open transactions has been reached.
+2026-12-01T12:23:10.510086496Z HINT:  Obtain and install a valid license to continue.
+2026-12-01T12:26:03.394386738Z error ignored in rollback of <psycopg.Transaction (terminated) [IDLE] (host=crdb-1 port=26257 user=nidh_app database=nidh) at 0x783d42b769f0>: No license installed. The maximum number of concurrently open transactions has been reached.
+2026-12-01T12:26:03.394460713Z HINT:  Obtain and install a valid license to continue.
+2026-12-01T12:23:12.524780037Z database error (attempt 9), retrying the same batch: No license installed. The maximum number of concurrently open transactions has been reached.
+2026-12-01T12:23:12.524855171Z HINT:  Obtain and install a valid license to continue.
+2026-12-01T12:23:14.550594614Z database error (attempt 10), retrying the same batch: No license installed. The maximum number of concurrently open transactions has been reached.
+2026-12-01T12:23:14.550659771Z HINT:  Obtain and install a valid license to continue.
+2026-12-01T12:23:16.569568872Z database error (attempt 11), retrying the same batch: No license installed. The maximum number of concurrently open transactions has been reached.
+2026-12-01T12:23:16.569655448Z HINT:  Obtain and install a valid license to continue.
+2026-12-01T12:23:18.583187569Z database error (attempt 12), retrying the same batch: No license installed. The maximum number of concurrently open transactions has been reached.
+2026-12-01T12:23:18.583249471Z HINT:  Obtain and install a valid license to continue.
+2026-12-01T12:23:20.610878296Z database error (attempt 13), retrying the same batch: No license installed. The maximum number of concurrently open transactions has been reached.
+2026-12-01T12:23:20.611279015Z HINT:  Obtain and install a valid license to continue.
+2026-12-01T12:23:22.675650988Z database error (attempt 14), retrying the same batch: No license installed. The maximum number of concurrently open transactions has been reached.
+2026-12-01T12:23:22.675717249Z HINT:  Obtain and install a valid license to continue.
+2026-12-01T12:23:24.695589828Z database error (attempt 15), retrying the same batch: No license installed. The maximum number of concurrently open transactions has been reached.
+2026-12-01T12:23:24.695658316Z HINT:  Obtain and install a valid license to continue.
+2026-12-01T12:23:26.714901107Z database error (attempt 16), retrying the same batch: No license installed. The maximum number of concurrently open transactions has been reached.
+2026-12-01T12:23:26.714958833Z HINT:  Obtain and install a valid license to continue.
+2026-12-01T12:23:28.723444033Z database error (attempt 17), retrying the same batch: No license installed. The maximum number of concurrently open transactions has been reached.
+2026-12-01T12:23:28.723581567Z HINT:  Obtain and install a valid license to continue.
+2026-12-01T12:23:30.752852943Z database error (attempt 18), retrying the same batch: No license installed. The maximum number of concurrently open transactions has been reached.
+2026-12-01T12:23:30.752998846Z HINT:  Obtain and install a valid license to continue.
+2026-12-01T12:23:32.764767847Z database error (attempt 19), retrying the same batch: No license installed. The maximum number of concurrently open transactions has been reached.
+2026-12-01T12:23:32.764832371Z HINT:  Obtain and install a valid license to continue.
+2026-12-01T12:23:34.797985594Z database error (attempt 20), retrying the same batch: No license installed. The maximum number of concurrently open transactions has been reached.
+2026-12-01T12:23:34.798058010Z HINT:  Obtain and install a valid license to continue.
+2026-12-01T12:24:07.214793730Z batch: stored=196 dup=0 dup_dose=0 rejected=0 dlq=4
+2026-12-01T12:24:09.577603523Z database error (attempt 1), retrying the same batch: No license installed. The maximum number of concurrently open transactions has been reached.
+2026-12-01T12:24:09.577952812Z HINT:  Obtain and install a valid license to continue.
+2026-12-01T12:24:29.641273490Z database error (attempt 2), retrying the same batch: No license installed. The maximum number of concurrently open transactions has been reached.
+2026-12-01T12:24:29.641350037Z HINT:  Obtain and install a valid license to continue.
+2026-12-01T12:24:37.090691986Z database error (attempt 3), retrying the same batch: No license installed. The maximum number of concurrently open transactions has been reached.
+2026-12-01T12:24:37.090743296Z HINT:  Obtain and install a valid license to continue.
+2026-12-01T12:24:39.133956632Z database error (attempt 4), retrying the same batch: No license installed. The maximum number of concurrently open transactions has been reached.
+2026-12-01T12:24:39.134026420Z HINT:  Obtain and install a valid license to continue.
+2026-12-01T12:24:41.243309943Z database error (attempt 5), retrying the same batch: No license installed. The maximum number of concurrently open transactions has been reached.
+2026-12-01T12:24:41.243435308Z HINT:  Obtain and install a valid license to continue.
+2026-12-01T12:24:43.345769579Z database error (attempt 6), retrying the same batch: No license installed. The maximum number of concurrently open transactions has been reached.
+2026-12-01T12:24:43.345847607Z HINT:  Obtain and install a valid license to continue.
+2026-12-01T12:24:45.690407754Z database error (attempt 7), retrying the same batch: No license installed. The maximum number of concurrently open transactions has been reached.
+2026-12-01T12:24:45.690489464Z HINT:  Obtain and install a valid license to continue.
+2026-12-01T12:26:00.519886499Z batch: stored=196 dup=0 dup_dose=0 rejected=2 dlq=2
+2026-12-01T12:26:03.400480382Z database error (attempt 1), retrying the same batch: No license installed. The maximum number of concurrently open transactions has been reached.
+2026-12-01T12:26:03.400551890Z HINT:  Obtain and install a valid license to continue.
+2026-12-01T12:26:05.567224612Z database error (attempt 2), retrying the same batch: No license installed. The maximum number of concurrently open transactions has been reached.
+2026-12-01T12:26:05.567299546Z HINT:  Obtain and install a valid license to continue.
+2026-12-01T12:26:07.647892843Z database error (attempt 3), retrying the same batch: No license installed. The maximum number of concurrently open transactions has been reached.
+2026-12-01T12:26:07.647934487Z HINT:  Obtain and install a valid license to continue.
+2026-12-01T12:26:09.814043807Z database error (attempt 4), retrying the same batch: No license installed. The maximum number of concurrently open transactions has been reached.
+2026-12-01T12:26:09.814208092Z HINT:  Obtain and install a valid license to continue.
+2026-12-01T12:26:11.875419634Z database error (attempt 5), retrying the same batch: No license installed. The maximum number of concurrently open transactions has been reached.
+2026-12-01T12:26:11.875496961Z HINT:  Obtain and install a valid license to continue.
+2026-12-01T12:26:13.992839146Z database error (attempt 6), retrying the same batch: No license installed. The maximum number of concurrently open transactions has been reached.
+2026-12-01T12:26:13.992913436Z HINT:  Obtain and install a valid license to continue.
+2026-12-01T12:26:16.177884766Z database error (attempt 7), retrying the same batch: No license installed. The maximum number of concurrently open transactions has been reached.
+2026-12-01T12:26:16.177985882Z HINT:  Obtain and install a valid license to continue.
+2026-12-01T12:26:18.294332906Z database error (attempt 8), retrying the same batch: No license installed. The maximum number of concurrently open transactions has been reached.
+2026-12-01T12:26:18.294409222Z HINT:  Obtain and install a valid license to continue.
+2026-12-01T12:26:20.479584030Z database error (attempt 9), retrying the same batch: No license installed. The maximum number of concurrently open transactions has been reached.
+2026-12-01T12:26:20.480230157Z HINT:  Obtain and install a valid license to continue.
+2026-12-01T12:26:23.368291766Z database error (attempt 10), retrying the same batch: No license installed. The maximum number of concurrently open transactions has been reached.
+2026-12-01T12:26:23.368385335Z HINT:  Obtain and install a valid license to continue.
+2026-12-01T12:26:40.735236472Z database error (attempt 11), retrying the same batch: No license installed. The maximum number of concurrently open transactions has been reached.
+2026-12-01T12:26:40.735293250Z HINT:  Obtain and install a valid license to continue.
+2026-12-01T12:27:12.488667320Z database error (attempt 12), retrying the same batch: No license installed. The maximum number of concurrently open transactions has been reached.
+2026-12-01T12:27:12.488741102Z HINT:  Obtain and install a valid license to continue.
+2026-12-01T12:31:22.986548880Z could not write reject_store, retrying: No license installed. The maximum number of concurrently open transactions has been reached.
+2026-12-01T12:31:22.986584477Z HINT:  Obtain and install a valid license to continue.
+2026-12-01T12:32:05.830877764Z processor started
+2026-12-01T12:32:10.489722524Z database error (attempt 1), retrying the same batch: No license installed. The maximum number of concurrently open transactions has been reached.
+2026-12-01T12:32:10.489866160Z HINT:  Obtain and install a valid license to continue.
+2026-12-01T12:32:14.730712136Z database error (attempt 2), retrying the same batch: No license installed. The maximum number of concurrently open transactions has been reached.
+2026-12-01T12:32:14.730761695Z HINT:  Obtain and install a valid license to continue.
+2026-12-01T12:32:20.854732641Z could not write reject_store, retrying: No license installed. The maximum number of concurrently open transactions has been reached.
+2026-12-01T12:32:20.854750751Z HINT:  Obtain and install a valid license to continue.
+2026-12-01T12:32:22.868726411Z could not write reject_store, retrying: No license installed. The maximum number of concurrently open transactions has been reached.
+2026-12-01T12:32:22.868769889Z HINT:  Obtain and install a valid license to continue.
+2026-12-01T12:32:26.291459330Z batch: stored=177 dup=21 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:32:28.005596624Z database error (attempt 1), retrying the same batch: No license installed. The maximum number of concurrently open transactions has been reached.
+2026-12-01T12:32:28.005696154Z HINT:  Obtain and install a valid license to continue.
+2026-12-01T12:32:35.067103909Z batch: stored=192 dup=0 dup_dose=0 rejected=8 dlq=0
+2026-12-01T12:32:43.287714595Z database error (attempt 1), retrying the same batch: No license installed. The maximum number of concurrently open transactions has been reached.
+2026-12-01T12:32:43.287788490Z HINT:  Obtain and install a valid license to continue.
+2026-12-01T12:32:55.449771092Z database error (attempt 2), retrying the same batch: No license installed. The maximum number of concurrently open transactions has been reached.
+2026-12-01T12:32:55.449864303Z HINT:  Obtain and install a valid license to continue.
+2026-12-01T12:33:13.345830080Z batch: stored=198 dup=0 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:33:24.383633595Z batch: stored=199 dup=0 dup_dose=0 rejected=1 dlq=0
+2026-12-01T12:33:33.992321817Z batch: stored=161 dup=37 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:33:42.187440294Z batch: stored=198 dup=0 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:33:50.155375219Z batch: stored=200 dup=0 dup_dose=0 rejected=0 dlq=0
+2026-12-01T12:33:57.207502701Z batch: stored=199 dup=0 dup_dose=0 rejected=1 dlq=0
+2026-12-01T12:34:02.256196401Z batch: stored=167 dup=31 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:34:09.015122280Z batch: stored=197 dup=0 dup_dose=0 rejected=3 dlq=0
+2026-12-01T12:34:21.526487690Z batch: stored=197 dup=0 dup_dose=0 rejected=3 dlq=0
+2026-12-01T12:34:27.300289413Z batch: stored=198 dup=0 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:34:33.079825280Z batch: stored=199 dup=0 dup_dose=0 rejected=1 dlq=0
+2026-12-01T12:34:42.153628670Z batch: stored=198 dup=0 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:34:55.333969050Z batch: stored=199 dup=0 dup_dose=0 rejected=1 dlq=0
+2026-12-01T12:35:01.407412824Z batch: stored=199 dup=0 dup_dose=0 rejected=1 dlq=0
+2026-12-01T12:35:06.176750145Z batch: stored=198 dup=0 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:35:18.061439244Z batch: stored=177 dup=21 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:35:29.706149491Z batch: stored=197 dup=0 dup_dose=0 rejected=3 dlq=0
+2026-12-01T12:35:34.642500266Z batch: stored=197 dup=0 dup_dose=0 rejected=3 dlq=0
+2026-12-01T12:35:41.121465112Z batch: stored=200 dup=0 dup_dose=0 rejected=0 dlq=0
+2026-12-01T12:35:46.709645296Z batch: stored=168 dup=31 dup_dose=0 rejected=1 dlq=0
+2026-12-01T12:35:55.029316536Z batch: stored=196 dup=3 dup_dose=0 rejected=1 dlq=0
+2026-12-01T12:36:01.359227182Z batch: stored=199 dup=0 dup_dose=0 rejected=1 dlq=0
+2026-12-01T12:36:06.896615318Z batch: stored=198 dup=0 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:36:40.892689772Z batch: stored=200 dup=0 dup_dose=0 rejected=0 dlq=0
+2026-12-01T12:37:10.461194358Z batch: stored=170 dup=30 dup_dose=0 rejected=0 dlq=0
+2026-12-01T12:37:21.117290756Z batch: stored=198 dup=0 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:37:27.184409560Z batch: stored=200 dup=0 dup_dose=0 rejected=0 dlq=0
+2026-12-01T12:37:32.808516771Z batch: stored=198 dup=0 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:38:03.081171787Z batch: stored=198 dup=0 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:38:34.754377752Z batch: stored=200 dup=0 dup_dose=0 rejected=0 dlq=0
+2026-12-01T12:38:48.122548954Z batch: stored=199 dup=0 dup_dose=0 rejected=1 dlq=0
+2026-12-01T12:38:55.414917277Z batch: stored=197 dup=0 dup_dose=0 rejected=3 dlq=0
+2026-12-01T12:39:00.238418247Z batch: stored=199 dup=0 dup_dose=0 rejected=1 dlq=0
+2026-12-01T12:39:03.650226748Z batch: stored=199 dup=0 dup_dose=0 rejected=1 dlq=0
+2026-12-01T12:39:08.054639359Z batch: stored=200 dup=0 dup_dose=0 rejected=0 dlq=0
+2026-12-01T12:39:11.242291424Z batch: stored=199 dup=0 dup_dose=0 rejected=1 dlq=0
+2026-12-01T12:39:31.606033144Z batch: stored=197 dup=0 dup_dose=0 rejected=3 dlq=0
+2026-12-01T12:39:46.360572928Z batch: stored=198 dup=0 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:40:32.881101105Z batch: stored=198 dup=0 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:40:43.076982453Z batch: stored=198 dup=0 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:40:47.343988717Z batch: stored=199 dup=0 dup_dose=0 rejected=1 dlq=0
+2026-12-01T12:40:51.298221551Z batch: stored=200 dup=0 dup_dose=0 rejected=0 dlq=0
+2026-12-01T12:41:10.392227270Z batch: stored=198 dup=0 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:41:36.116788645Z batch: stored=197 dup=0 dup_dose=0 rejected=3 dlq=0
+2026-12-01T12:41:58.445502138Z batch: stored=198 dup=0 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:42:17.229986608Z batch: stored=198 dup=0 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:42:43.088357466Z batch: stored=198 dup=0 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:42:57.588027324Z batch: stored=196 dup=0 dup_dose=0 rejected=4 dlq=0
+2026-12-01T12:43:27.990003116Z batch: stored=197 dup=0 dup_dose=0 rejected=3 dlq=0
+2026-12-01T12:44:06.944335928Z batch: stored=199 dup=0 dup_dose=0 rejected=1 dlq=0
+2026-12-01T12:44:42.921967637Z batch: stored=200 dup=0 dup_dose=0 rejected=0 dlq=0
+2026-12-01T12:44:52.313806633Z batch: stored=200 dup=0 dup_dose=0 rejected=0 dlq=0
+2026-12-01T12:44:59.937610661Z batch: stored=198 dup=0 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:45:08.448329247Z batch: stored=195 dup=0 dup_dose=0 rejected=5 dlq=0
+2026-12-01T12:45:15.208679154Z batch: stored=198 dup=0 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:45:20.781753608Z batch: stored=200 dup=0 dup_dose=0 rejected=0 dlq=0
+2026-12-01T12:45:53.461336963Z batch: stored=198 dup=0 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:46:13.629405407Z batch: stored=198 dup=0 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:46:25.058822558Z batch: stored=197 dup=0 dup_dose=0 rejected=3 dlq=0
+2026-12-01T12:46:37.096865452Z batch: stored=198 dup=0 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:46:49.070427113Z batch: stored=197 dup=0 dup_dose=0 rejected=3 dlq=0
+2026-12-01T12:46:59.889114887Z batch: stored=197 dup=0 dup_dose=0 rejected=3 dlq=0
+2026-12-01T12:47:09.353603237Z batch: stored=199 dup=0 dup_dose=0 rejected=1 dlq=0
+2026-12-01T12:47:40.435487436Z batch: stored=197 dup=0 dup_dose=0 rejected=3 dlq=0
+2026-12-01T12:47:57.221181942Z batch: stored=197 dup=0 dup_dose=0 rejected=3 dlq=0
+2026-12-01T12:48:20.486413139Z batch: stored=200 dup=0 dup_dose=0 rejected=0 dlq=0
+2026-12-01T12:50:43.610429964Z database error (attempt 1), retrying the same batch: replica unavailable: (n3,s3):3 unable to serve request to r2225:/Table/106/71/"SYN-{0000055315"-3775674154"} [(n1,s1):1, (n2,s2):2, (n3,s3):3, next=4, gen=1018, sticky=1796129131.122570211,0]: closed timestamp: 1796129291.510704669,0 (2026-12-01 12:48:11); raft status: {"id":"3","term":31,"vote":"2","commit":1770,"lead":"0","leadEpoch":"0","raftState":"StatePreCandidate","applied":1770,"progress":{},"leadtransferee":"0"}: replica has been leaderless for 1m0s
+2026-12-01T12:51:39.422473349Z database error (attempt 2), retrying the same batch: restart transaction: TransactionRetryWithProtoRefreshError: TransactionRetryError: retry txn (RETRY_COMMIT_DEADLINE_EXCEEDED - txn timestamp pushed too much; deadline exceeded by 29.313192863s (1796129495.695590592,2 > 1796129466.382397729,0)): "sql txn" meta={id=e7fc202c key=/Table/106/70/"\xd32\xc8\x06akL\x88\x98\xf5\xf3\xec\x8b\x19]\x80"/0 iso=Serializable pri=0.02259356 epo=0 ts=1796129495.695590592,2 min=1796129460.568232759,0 seq=724} lock=true stat=PENDING rts=1796129495.695590592,2 gul=1796129461.068232759,0 obs={n1@1796129460.568232759,0 n2@1796129461.500834192,0 n3@1796129490.106282287,0}
+2026-12-01T12:51:39.422779089Z HINT:  See: https://www.cockroachlabs.com/docs/v26.2/transaction-retry-error-reference.html#retry_commit_deadline_exceeded
+2026-12-01T12:51:51.557975412Z database error (attempt 3), retrying the same batch: restart transaction: TransactionRetryWithProtoRefreshError: TransactionAbortedError(ABORT_REASON_CLIENT_REJECT): "sql txn" meta={id=2ec0f5eb key=/Table/106/70/"\xd32\xc8\x06akL\x88\x98\xf5\xf3\xec\x8b\x19]\x80"/0 iso=Serializable pri=0.05660020 epo=0 ts=1796129509.734533019,0 min=1796129509.734533019,0 seq=78} lock=true stat=PENDING rts=1796129509.734533019,0 gul=1796129510.234533019,0 obs={n1@1796129509.734533019,0 n2@1796129510.412677743,0 n3@1796129510.796790526,0}
+2026-12-01T12:51:51.558217545Z HINT:  See: https://www.cockroachlabs.com/docs/v26.2/transaction-retry-error-reference.html#abort_reason_client_reject
+2026-12-01T12:52:19.446139584Z processor started
+2026-12-01T12:52:21.464069069Z batch: stored=0 dup=199 dup_dose=0 rejected=1 dlq=0
+2026-12-01T12:52:24.855772381Z batch: stored=194 dup=0 dup_dose=0 rejected=6 dlq=0
+2026-12-01T12:52:27.433016595Z batch: stored=199 dup=0 dup_dose=0 rejected=1 dlq=0
+2026-12-01T12:52:30.838495793Z batch: stored=199 dup=0 dup_dose=0 rejected=1 dlq=0
+2026-12-01T12:52:35.679925369Z batch: stored=197 dup=0 dup_dose=0 rejected=3 dlq=0
+2026-12-01T12:52:43.465141972Z batch: stored=198 dup=0 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:52:58.275982757Z batch: stored=198 dup=0 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:53:18.343409724Z batch: stored=198 dup=0 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:53:26.292484805Z batch: stored=197 dup=0 dup_dose=0 rejected=3 dlq=0
+2026-12-01T12:53:31.379585292Z batch: stored=199 dup=0 dup_dose=0 rejected=1 dlq=0
+2026-12-01T12:53:34.796806457Z batch: stored=199 dup=0 dup_dose=0 rejected=1 dlq=0
+2026-12-01T12:53:38.478168183Z batch: stored=199 dup=0 dup_dose=0 rejected=1 dlq=0
+2026-12-01T12:53:40.758366179Z batch: stored=193 dup=0 dup_dose=0 rejected=7 dlq=0
+2026-12-01T12:53:44.301831575Z batch: stored=200 dup=0 dup_dose=0 rejected=0 dlq=0
+2026-12-01T12:53:46.903476299Z batch: stored=198 dup=0 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:53:50.761856108Z batch: stored=199 dup=0 dup_dose=0 rejected=1 dlq=0
+2026-12-01T12:53:54.153522722Z batch: stored=197 dup=0 dup_dose=0 rejected=3 dlq=0
+2026-12-01T12:53:56.760646099Z batch: stored=199 dup=0 dup_dose=0 rejected=1 dlq=0
+2026-12-01T12:53:59.031517408Z batch: stored=197 dup=0 dup_dose=0 rejected=3 dlq=0
+2026-12-01T12:54:01.279149502Z batch: stored=197 dup=0 dup_dose=0 rejected=3 dlq=0
+2026-12-01T12:54:04.811672003Z batch: stored=199 dup=0 dup_dose=0 rejected=1 dlq=0
+2026-12-01T12:54:06.821251134Z batch: stored=199 dup=0 dup_dose=0 rejected=1 dlq=0
+2026-12-01T12:54:09.470669975Z batch: stored=200 dup=0 dup_dose=0 rejected=0 dlq=0
+2026-12-01T12:54:13.787299478Z batch: stored=197 dup=0 dup_dose=0 rejected=3 dlq=0
+2026-12-01T12:54:16.436715357Z batch: stored=197 dup=0 dup_dose=0 rejected=3 dlq=0
+2026-12-01T12:54:20.234948370Z batch: stored=197 dup=0 dup_dose=0 rejected=3 dlq=0
+2026-12-01T12:54:23.207080226Z batch: stored=198 dup=0 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:54:26.727034594Z batch: stored=196 dup=0 dup_dose=0 rejected=4 dlq=0
+2026-12-01T12:54:29.574248139Z batch: stored=196 dup=0 dup_dose=0 rejected=4 dlq=0
+2026-12-01T12:54:33.243301044Z batch: stored=198 dup=0 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:54:35.365028472Z batch: stored=196 dup=0 dup_dose=0 rejected=4 dlq=0
+2026-12-01T12:54:41.227089232Z batch: stored=199 dup=0 dup_dose=0 rejected=1 dlq=0
+2026-12-01T12:54:49.356396097Z batch: stored=199 dup=0 dup_dose=0 rejected=1 dlq=0
+2026-12-01T12:54:55.060980153Z batch: stored=198 dup=0 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:55:02.892958749Z batch: stored=197 dup=0 dup_dose=0 rejected=3 dlq=0
+2026-12-01T12:55:10.437931217Z batch: stored=197 dup=0 dup_dose=0 rejected=3 dlq=0
+2026-12-01T12:55:16.919203822Z batch: stored=198 dup=0 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:55:22.041653183Z batch: stored=195 dup=0 dup_dose=0 rejected=5 dlq=0
+2026-12-01T12:55:25.570340584Z batch: stored=197 dup=0 dup_dose=0 rejected=3 dlq=0
+2026-12-01T12:55:32.688080169Z batch: stored=199 dup=0 dup_dose=0 rejected=1 dlq=0
+2026-12-01T12:55:40.910702679Z batch: stored=198 dup=0 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:55:44.983201058Z batch: stored=194 dup=0 dup_dose=0 rejected=6 dlq=0
+2026-12-01T12:55:48.147920615Z batch: stored=198 dup=0 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:55:52.848240342Z batch: stored=198 dup=0 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:55:55.151081020Z batch: stored=198 dup=0 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:55:57.494965555Z batch: stored=198 dup=0 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:56:01.204209788Z batch: stored=200 dup=0 dup_dose=0 rejected=0 dlq=0
+2026-12-01T12:56:03.434958483Z batch: stored=196 dup=0 dup_dose=0 rejected=4 dlq=0
+2026-12-01T12:56:05.484013008Z batch: stored=198 dup=0 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:56:09.292420742Z batch: stored=199 dup=0 dup_dose=0 rejected=1 dlq=0
+2026-12-01T12:56:11.129915997Z batch: stored=199 dup=0 dup_dose=0 rejected=1 dlq=0
+2026-12-01T12:56:13.219417842Z batch: stored=198 dup=0 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:56:16.640172805Z batch: stored=197 dup=0 dup_dose=0 rejected=3 dlq=0
+2026-12-01T12:27:46.133430636Z %4|1796128066.129|SESSTMOUT|rdkafka#consumer-1| [thrd:main]: Consumer group session timed out (in join-state steady) after 10000 ms without a successful response from the group coordinator (broker 1, last error was Broker: Not coordinator): revoking assignment and rejoining group
+2026-12-01T12:28:22.862708804Z error ignored in rollback of <psycopg.Transaction (terminated) [IDLE] (host=crdb-1 port=26257 user=nidh_app database=nidh) at 0x783d42fff830>: No license installed. The maximum number of concurrently open transactions has been reached.
+2026-12-01T12:28:22.862859470Z HINT:  Obtain and install a valid license to continue.
+2026-12-01T12:30:31.832032545Z error ignored in rollback of <psycopg.Transaction (terminated) [IDLE] (host=crdb-1 port=26257 user=nidh_app database=nidh) at 0x783d42ffff50>: No license installed. The maximum number of concurrently open transactions has been reached.
+2026-12-01T12:30:31.832157793Z HINT:  Obtain and install a valid license to continue.
+2026-12-01T12:31:02.691719042Z %4|1796128262.691|MAXPOLL|rdkafka#consumer-1| [thrd:main]: Application maximum poll interval (300000ms) exceeded by 240ms (adjust max.poll.interval.ms for long-running message processing): leaving group
+2026-12-01T12:31:26.677519157Z Traceback (most recent call last):
+2026-12-01T12:31:26.677980805Z   File "<frozen runpy>", line 198, in _run_module_as_main
+2026-12-01T12:31:26.678250787Z   File "<frozen runpy>", line 88, in _run_code
+2026-12-01T12:31:26.678509084Z   File "/app/processor/main.py", line 241, in <module>
+2026-12-01T12:31:26.821348996Z     main()
+2026-12-01T12:31:26.879936980Z   File "/app/processor/main.py", line 220, in main
+2026-12-01T12:31:26.887243374Z     consumer.commit(offsets=batch_offsets(msgs), asynchronous=False)
+2026-12-01T12:31:26.937348216Z cimpl.KafkaException: KafkaError{code=UNKNOWN_MEMBER_ID,val=25,str="Commit failed: Broker: Unknown member"}
+2026-12-01T12:32:20.854676425Z error ignored in rollback of <psycopg.Transaction (terminated) [IDLE] (host=crdb-1 port=26257 user=nidh_app database=nidh) at 0x79e326907110>: No license installed. The maximum number of concurrently open transactions has been reached.
+2026-12-01T12:32:20.854724230Z HINT:  Obtain and install a valid license to continue.
+2026-12-01T12:49:04.903723983Z %4|1796129344.652|SESSTMOUT|rdkafka#consumer-1| [thrd:main]: Consumer group session timed out (in join-state steady) after 10420 ms without a successful response from the group coordinator (broker 1, last error was Broker: Not coordinator): revoking assignment and rejoining group
+2026-12-01T12:52:13.235223699Z Traceback (most recent call last):
+2026-12-01T12:52:13.235294228Z   File "<frozen runpy>", line 198, in _run_module_as_main
+2026-12-01T12:52:13.235305059Z   File "<frozen runpy>", line 88, in _run_code
+2026-12-01T12:52:13.235312837Z   File "/app/processor/main.py", line 241, in <module>
+2026-12-01T12:52:13.253271156Z     main()
+2026-12-01T12:52:13.255711094Z   File "/app/processor/main.py", line 220, in main
+2026-12-01T12:52:13.256186102Z     consumer.commit(offsets=batch_offsets(msgs), asynchronous=False)
+2026-12-01T12:52:13.261043218Z cimpl.KafkaException: KafkaError{code=UNKNOWN_MEMBER_ID,val=25,str="Commit failed: Broker: Unknown member"}
+2026-12-01T12:56:18.558780282Z batch: stored=199 dup=0 dup_dose=0 rejected=1 dlq=0
+2026-12-01T12:56:20.505118659Z batch: stored=196 dup=0 dup_dose=0 rejected=4 dlq=0
+2026-12-01T12:56:23.846132910Z batch: stored=199 dup=0 dup_dose=0 rejected=1 dlq=0
+2026-12-01T12:56:25.543033182Z batch: stored=199 dup=0 dup_dose=0 rejected=1 dlq=0
+2026-12-01T12:56:27.169734710Z batch: stored=200 dup=0 dup_dose=0 rejected=0 dlq=0
+2026-12-01T12:56:29.541394988Z batch: stored=192 dup=0 dup_dose=0 rejected=8 dlq=0
+2026-12-01T12:56:33.853326911Z batch: stored=197 dup=0 dup_dose=0 rejected=3 dlq=0
+2026-12-01T12:56:35.410790869Z batch: stored=195 dup=0 dup_dose=0 rejected=5 dlq=0
+2026-12-01T12:56:36.893204165Z batch: stored=198 dup=0 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:56:39.697063599Z batch: stored=198 dup=0 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:56:41.582231045Z batch: stored=198 dup=0 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:56:43.624048919Z batch: stored=197 dup=0 dup_dose=0 rejected=3 dlq=0
+2026-12-01T12:56:46.306404469Z batch: stored=197 dup=0 dup_dose=0 rejected=3 dlq=0
+2026-12-01T12:56:48.254587610Z batch: stored=197 dup=0 dup_dose=0 rejected=3 dlq=0
+2026-12-01T12:56:51.609462966Z batch: stored=198 dup=0 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:56:55.295552387Z batch: stored=198 dup=0 dup_dose=0 rejected=2 dlq=0
+2026-12-01T12:56:57.322885071Z batch: stored=60 dup=0 dup_dose=0 rejected=0 dlq=0

@@ -1,0 +1,12 @@
+F3 kill processor mid-batch, k = 10, E1 load 61 rec/s
+Fault 17:04:58 to 17:05:29 (31 s down)
+Ingestion: 47658 sent, 47658 acked, 0 failed, 61.1 rec/s; p50 23 ms, p95 65 ms, p99 510 ms
+Recovery: processor resumed from last committed offset; lag 0 when the load ended
+After restart dup=0: the kill came before the DB commit, so the batch rolled back and was re-read and stored once
+Reconcile: stored 47209 + rejected 449; lost 0, phantom 0, duplicates 0, PASS
+
+E4 SUMMARY (k = 10)
+Fault                 Down      Detection          Ingestion failed  Effect                                   Reconcile
+F1 kill crdb-2        2m13s     <= 25 s (liveness)  0                processor lag peak ~13600, drained 16 min PASS
+F2 kill redpanda-2    2m07s     <= 15 s (rpk)       0                p99 365 ms, 0 leaderless partitions       PASS
+F3 kill processor     31 s      immediate           0                records wait in queue, resumed at offset  PASS

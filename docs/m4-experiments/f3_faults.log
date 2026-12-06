@@ -1,0 +1,3 @@
+2026-11-29T17:04:58.1794592+03:00 F3 START kill processor (mid-batch)
+2026-11-29T17:05:29.1849197+03:00 F3 END start processor again
+2026-11-29T17:05:29.9750324+03:00 F3 fault over: keep the load running and watch recovery for 5 minutes, then run reconcile.ps1

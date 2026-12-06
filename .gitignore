@@ -33,3 +33,7 @@ Thumbs.db
 # draw.io backups
 *.bkp
 *.dtmp
+
+# Run output (copies of the evidence I keep are in docs/m4-experiments)
+results/*
+!results/.gitkeep

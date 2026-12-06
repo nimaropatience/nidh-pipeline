@@ -1,0 +1,8 @@
+# Tells Grafana to load every dashboard JSON file in this folder when it starts.
+apiVersion: 1
+providers:
+  - name: nidh
+    folder: NIDH
+    type: file
+    options:
+      path: /etc/grafana/provisioning/dashboards

@@ -1,0 +1,20 @@
+reconcile at 2026-11-29T13:55:46.628385+00:00
+drained (lag 0)                     yes
+sent ids (sent.log)                 49491
+acknowledged ids (ack.log)          49491
+stored in vaccination_record        49022
+acked but rejected on purpose       469
+stored but never acked (allowed)    0
+
+LOST       (acked, not in DB)       0
+PHANTOM    (in DB, never sent)      0
+DUPLICATES (same record_id)         0
+DUPLICATES (same child+vaccine+dose) 0
+
+RESULT: PASS
+
+queries used:
+  SELECT record_id::TEXT FROM vaccination_record
+  SELECT record_id::TEXT FROM reject_store WHERE record_id IS NOT NULL
+  SELECT count(*) - count(DISTINCT record_id) FROM vaccination_record
+  SELECT count(*) FROM (SELECT child_id, vaccine_code, dose_no FROM vaccination_record GROUP BY 1, 2, 3 HAVING count(*) > 1) AS d

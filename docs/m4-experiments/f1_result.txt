@@ -1,0 +1,7 @@
+F1 kill crdb-2 (database node), k = 10, E1 load 61 rec/s
+Fault 13:43:04 to 13:45:17 (2 min 13 s); crdb-2 rejoined 13:45:34 (17 s after restart)
+Ingestion: 49491 sent, 49491 acked, 0 failed, 61.1 rec/s; p50 37 ms, p95 113 ms, p99 338 ms
+Processor lag peak about 13600; drained to 0 by 14:01:36 at about 120 rec/s
+Reconcile: stored 49014 + rejected 477; lost 0, phantom 0, duplicates 0, PASS
+Note: generator backlog started growing at t=30 s, before the fault, so the laptop was already slower at the start of this run
+Detection: crdb-2 last heartbeat 13:43:08; marked is_live=false and is_available=false by 13:43:29 (within 25 s of the kill); crdb-1 and crdb-3 stayed live, so Raft majority 2 of 3 kept writes going

@@ -1,0 +1,21 @@
+1,8064d728-bbbd-4f48-9c0b-fe3774fea9e7,killed api-1+redpanda-1,present
+2,01a26f72-d7b1-4607-8fc2-4b6d8b07ef28,killed api-1+redpanda-2,present
+3,0a2a4e0c-77e4-46d9-b214-9952a884d5d0,killed api-1+redpanda-3,present
+4,7be66888-cf77-4ca0-af5d-c18ee2c7812f,killed api-1+redpanda-1,present
+5,272c1809-2a4d-4351-8598-7a32bd19eaa9,killed api-1+redpanda-2,present
+6,2c8a4c85-99a5-4900-9450-e49e8aa89249,killed api-1+redpanda-3,present
+7,71077af6-1aa1-4879-ab37-8bef9272bdea,killed api-1+redpanda-1,present
+8,3c30349d-affc-42f7-b48c-73a3f4eb5287,killed api-1+redpanda-2,present
+9,ff7cc9b0-9db7-4e4c-b4ac-6a09ec3b82bd,killed api-1+redpanda-3,present
+10,4076fbaa-9db8-467d-8c9b-bd315ebc398d,killed api-1+redpanda-1,present
+11,967cab83-93d7-4a08-97b8-5775f4751bab,killed api-1+redpanda-2,present
+12,412119c0-d6a2-4439-ab77-2e04f0342c58,killed api-1+redpanda-3,present
+13,c9b1ef13-dd08-47f2-855f-a3f39165f11f,killed api-1+redpanda-1,present
+14,1c964867-d293-474e-9e5d-9b10fd50fa68,killed api-1+redpanda-2,present
+15,c2e84563-2489-4e5c-806b-0a247cb76493,killed api-1+redpanda-3,present
+16,5b787e58-bce5-47cf-9265-5791ba4cd2f5,killed api-1+redpanda-1,present
+17,d2a972e1-afaa-486e-82e2-21b600088b88,killed api-1+redpanda-2,present
+18,91cf117a-d845-4b81-8f18-4101bbb8a7e3,killed api-1+redpanda-3,present
+19,c4477156-31e9-437c-b920-28da5090e042,killed api-1+redpanda-1,present
+20,3d9fd7e9-6a77-4095-ba44-6fee570b2058,killed api-1+redpanda-2,present
+D1 result: 20 of 20 acknowledged records present after the kill

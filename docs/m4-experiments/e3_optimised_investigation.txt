@@ -1,0 +1,34 @@
+﻿E3 optimised run: why reconcile FAILED (LOST 1107). Checked on 2026-12-01 straight after the run, before any reset.
+All times are UTC (laptop time is UTC+3).
+
+Measured
+  Messages in vax.records for the run window 14:42 to 14:56            38542 (38493 unique record ids)
+  Lost ids (acked, not stored, not rejected)                           1107
+  Lost ids still present in vax.records                                1107 of 1107
+  Where they are                                                       partition 0, one unbroken block, offsets 161817 to 162935 (1119 messages, 12 are retry copies)
+  Time the block was written to the queue                              14:49:06 to 14:52:13
+  Processor batch log in the run                                       stored 37028, dup 37, rejected 358, dlq 0, database errors 0, licence errors 0
+  Poison rows in reject_store                                          0
+  Commit time of offset 161816 (last stored before the block)          14:52:24
+  Commit time of offset 162936 (first stored after the block)          14:54:39
+Calculated
+  38542 messages - (37028 + 37 + 358) handled = 1119 messages never handled by the processor
+
+What this means
+  The processor never handled this block, but its offset moved past it (final lag 0). The records are not deleted from the queue.
+  This is a different failure from the 6 lost in E3 before (those 6 are the dlq=4 and dlq=2 batches during licence errors).
+  Partition 0 changed leader twice at about the same time (broker log lines below).
+  The exact cause of the skip is NOT proven. A link with the leader changes is only my suspicion.
+  Weakness in my code: the processor commits (last offset + 1) and never checks that there is no gap.
+
+Broker log lines for partition 0
+redpanda-1  INFO  2026-12-01 14:51:39,728 [shard 0:main] raft - [group_id:1, {kafka/vax.records/0}] consensus.cc:250 - [heartbeats_majority] Stepping down as leader in term 140, dirty offset 162786
+redpanda-1  WARN  2026-12-01 14:51:39,835 [shard 0:prod] tx - [{kafka/vax.records/0}] - rm_stm.cc:1201 - replication failed: raft::errc:4
+redpanda-1  WARN  2026-12-01 14:51:39,875 [shard 0:prod] tx - [{kafka/vax.records/0}] - rm_stm.cc:1201 - replication failed: raft::errc:4
+redpanda-2  INFO  2026-12-01 14:52:13,041 [shard 0:rs  ] raft - [group_id:1, {kafka/vax.records/0}] consensus.cc:961 - starting pre-vote leader election, current term: 141, leadership transfer: true
+redpanda-2  INFO  2026-12-01 14:52:13,070 [shard 0:rs  ] raft - [group_id:1, {kafka/vax.records/0}] vote_stm.cc:428 - becoming the leader term:142
+redpanda-3  INFO  2026-12-01 14:51:32,107 [shard 0:rs  ] raft - [group_id:1, {kafka/vax.records/0}] consensus.cc:961 - starting pre-vote leader election, current term: 140, leadership transfer: false
+redpanda-3  INFO  2026-12-01 14:51:42,063 [shard 0:rs  ] raft - [group_id:1, {kafka/vax.records/0}] consensus.cc:961 - starting pre-vote leader election, current term: 140, leadership transfer: false
+redpanda-3  INFO  2026-12-01 14:51:42,206 [shard 0:rs  ] raft - [group_id:1, {kafka/vax.records/0}] vote_stm.cc:428 - becoming the leader term:141
+redpanda-3  INFO  2026-12-01 14:52:13,029 [shard 0:main] raft - [group_id:1, {kafka/vax.records/0}] consensus.cc:3696 - Starting leadership transfer from {id: 2, revision: 11} to {id: 1, revision: 11} in term 141
+redpanda-3  INFO  2026-12-01 14:52:13,043 [shard 0:main] raft - [group_id:1, {kafka/vax.records/0}] consensus.cc:250 - [leadership_transfer] Stepping down as leader in term 141, dirty offset 163041

@@ -1,0 +1,5 @@
+read load finished 2026-12-01T14:52:53.873074+00:00
+users 200  elapsed 600 s  target read ['http://read-1:8000', 'http://read-2:8000']
+summary   ok 36386  errors 37  p50 14 ms  p95 527 ms  p99 2029 ms  mean 112 ms
+district  ok 15536  errors 73  p50 92 ms  p95 1616 ms  p99 5720 ms  mean 373 ms
+total ok 51922  errors 110  error rate 0.21%  throughput 86.5 requests/s
