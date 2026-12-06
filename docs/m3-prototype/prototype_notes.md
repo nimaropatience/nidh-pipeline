@@ -4,7 +4,7 @@ Nimaro Patience, S24B38/029.
 
 ## Demo recording
 
-Recording of the prototype demo (tag `m3-prototype`): [`Nimaro Patience-m3prototype.mp4`](Nimaro%20Patience-m3prototype.mp4) in this folder.
+Recording of the prototype demo (tag `m3-prototype`): [watch on Google Drive](https://drive.google.com/file/d/1D9-aGdmp1PB7a9OowoFfcR797upYpfIx/view?usp=drive_link) (file name `Nimaro Patience-m3prototype.mp4`).
 
 Demo commands I followed are in [demo_script.txt](demo_script.txt).
 

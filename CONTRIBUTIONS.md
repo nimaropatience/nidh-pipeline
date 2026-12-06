@@ -3,7 +3,7 @@
 **Course:** DSC3219 Cloud and Distributed Systems (Advent 2026)
 **Student name:** Nimaro Patience
 **Registration number:** S24B38/029
-**Access number:** _[fill in]_
+**Access number:** B29011
 
 ## Declaration
 
@@ -24,4 +24,4 @@ I declare that the work in this repository is my own individual work, except whe
 | 2026-12-02 to 2026-12-06 | M3 | `scripts/cloud-demo.ps1`, `docs/m3-prototype/` | Prepared and rehearsed the demo commands, recorded the 5 minute prototype demo (tablets to API, acknowledgement after broker confirmation, Grafana, reconcile, killing a broker, mock SMS and the audit log) and added it to the repository |
 | 2026-12-06 | M3 / repo | whole repository | Pushed the prototype and the M4 evidence to this repository and updated the README and declarations to match what I ran |
 
-**Signature:** ____________________  **Date:** ____________
+**Signature:** ____________________  **Date:** 2026-12-06
