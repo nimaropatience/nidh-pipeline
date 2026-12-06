@@ -1,0 +1,48 @@
+*****Getting the terminal ready
+
+cd "C:\Users\Torach\Desktop\cloud exam\nidh-pipeline"
+docker compose up -d
+powershell -ExecutionPolicy Bypass -File .\scripts\reset.ps1
+
+
+
+
+docker compose ps
+
+term1
+--generator
+ 1.docker compose run --rm generator --profile custom --rate 61 --duration 150
+
+-nothing was lost
+4.  powershell -ExecutionPolicy Bypass -File .\scripts\reconcile.ps1
+--next dose remainders and mock sms
+5.   Get-Content results\sms_mock.log -Tail 5
+
+
+term2
+--audit log after dashboard
+2.  docker exec crdb-1 cockroach sql --insecure -d nidh -e "SELECT ts, action, district_id, outcome FROM audit_log ORDER BY ts DESC LIMIT 5;"
+     --kill a broker
+3.  powershell -ExecutionPolicy Bypass -File .\scripts\fault.ps1 -F 2 -Seconds 40
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Now I am starting my load generator. It acts as 224 tablets and 320 fridge sensors, sending 61 records per second, which is the baseline at scale k equals 10. The tablets send to api 1 and api 2 in turn. The important part is the acknowledgement. The API only answers 200 OK after the brokers confirm every record in the batch, with acks all and at least two copies in sync. So if a tablet gets 200, the record is safe. Here in Grafana you can see the records acknowledged and the records stored in the database going up together, the latency at p50, p95 and p99, and the consumer lag, which stays low."

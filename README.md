@@ -141,7 +141,7 @@ Remove-Item -Recurse -Force .\results\*
 | `infra/` | Topic script, database schema, Prometheus and Grafana provisioning |
 | `scripts/` | reset, reconcile, fault and D1 PowerShell scripts |
 | `docs/m1-design/`, `docs/m2-tech-selection/` | Milestone 1 and 2 documents |
-| `docs/m3-prototype/` | Prototype notes, demo commands and the [demo recording (Google Drive)](https://drive.google.com/file/d/1D9-aGdmp1PB7a9OowoFfcR797upYpfIx/view?usp=drive_link) |
+| `docs/m3-prototype/` | Prototype notes and the demo recording link |
 | `docs/m4-experiments/` | Experiment results, sent and ack logs, reconcile reports |
 
 ## Declarations
